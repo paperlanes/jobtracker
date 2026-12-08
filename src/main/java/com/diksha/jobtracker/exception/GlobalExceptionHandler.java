@@ -24,5 +24,11 @@ public class GlobalExceptionHandler {
                 .forEach(error -> errors.put(error.getField(), error.getDefaultMessage()));
         return errors;
     }
+    @ExceptionHandler(InvalidStatusTransitionException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleInvalidTransition(InvalidStatusTransitionException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
 }
 

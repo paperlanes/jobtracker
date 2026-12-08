@@ -2,6 +2,7 @@ package com.diksha.jobtracker.service;
 
 import com.diksha.jobtracker.dto.ApplicationResponse;
 import com.diksha.jobtracker.dto.CreateApplicationRequest;
+import com.diksha.jobtracker.dto.UpdateStatusRequest;
 import com.diksha.jobtracker.entity.ApplicationStatus;
 import com.diksha.jobtracker.entity.JobApplication;
 import com.diksha.jobtracker.exception.ApplicationNotFoundException;
@@ -46,6 +47,13 @@ public class JobApplicationService {
                 .stream()
                 .map(ApplicationResponse::from)
                 .toList();
+    }
+    public ApplicationResponse updateStatus(Long id, UpdateStatusRequest request) {
+        JobApplication app = repository.findById(id)
+                .orElseThrow(() -> new ApplicationNotFoundException(id));
+        app.moveTo(request.status());
+        JobApplication saved = repository.save(app);
+        return ApplicationResponse.from(saved);
     }
 
 }

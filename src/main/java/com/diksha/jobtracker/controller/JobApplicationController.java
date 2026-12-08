@@ -2,6 +2,7 @@ package com.diksha.jobtracker.controller;
 
 import com.diksha.jobtracker.dto.ApplicationResponse;
 import com.diksha.jobtracker.dto.CreateApplicationRequest;
+import com.diksha.jobtracker.dto.UpdateStatusRequest;
 import com.diksha.jobtracker.service.JobApplicationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -34,4 +35,10 @@ public class JobApplicationController {
     public List<ApplicationResponse> getAll() {
         return service.getAll();
     }
+
+    @PatchMapping("/{id}/status")
+    public ApplicationResponse updateStatus(@PathVariable Long id, @Valid @RequestBody UpdateStatusRequest request){
+        return service.updateStatus(id,request);
+    }
+
 }
